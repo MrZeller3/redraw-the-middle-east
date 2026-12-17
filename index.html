@@ -16,11 +16,11 @@
 <body>
 <canvas id="game" tabindex="-1"></canvas>
 <div id="load" role="status"><h1>Redraw the Middle East</h1><div id="track"><div id="bar"></div></div><div id="msg">Loading the map. The first visit can take a minute.</div></div>
-<script src="Build/2abaadd66b835105c79f9c33a2e8d30e.loader.js"></script>
+<script src="Build/e174151b5a0bf9d9ecd03d5d831a5433.loader.js"></script>
 <script>
   var msg = document.getElementById("msg"), bar = document.getElementById("bar");
   createUnityInstance(document.getElementById("game"), {
-    dataUrl: "Build/d0e459de6b6bb35096fbca896da7f104.data.unityweb", frameworkUrl: "Build/6ba8dbc0c8d42640e535d9439d3b6f64.framework.js.unityweb", codeUrl: "Build/ebee91d3735fe18c11f03cae87a3b361.wasm.unityweb",
+    dataUrl: "Build/38eb62fa375df33dd373de49230da4a3.data.unityweb", frameworkUrl: "Build/6ba8dbc0c8d42640e535d9439d3b6f64.framework.js.unityweb", codeUrl: "Build/db9521c51bcc40a3f29d6bc59b5f6f81.wasm.unityweb",
     streamingAssetsUrl: "StreamingAssets", companyName: "Classroom", productName: "Redraw the Middle East", productVersion: "1.0",
     devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
   }, function (p) { bar.style.width = Math.max(3, p * 100) + "%"; }).then(function (u) { window.game = u; document.getElementById("load").remove(); }).catch(function (e) { msg.textContent = "The game could not start. Reload the page, or try another browser. (" + e + ")"; });
