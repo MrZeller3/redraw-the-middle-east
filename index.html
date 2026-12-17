@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redraw the Middle East</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #16283b; overflow: hidden; font-family: system-ui, sans-serif; color: #fff7e2; }
+  #game { width: 100vw; height: 100vh; display: block; outline: none; }
+  #load { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #16283b; gap: 18px; text-align: center; padding: 20px; }
+  #load h1 { margin: 0; font-size: clamp(26px, 5vw, 46px); }
+  #track { width: min(420px, 80vw); height: 14px; border-radius: 7px; background: #2b425a; overflow: hidden; }
+  #bar { height: 100%; width: 3%; background: #f2b134; }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="load" role="status"><h1>Redraw the Middle East</h1><div id="track"><div id="bar"></div></div><div id="msg">Loading the map. The first visit can take a minute.</div></div>
+<script src="Build/2abaadd66b835105c79f9c33a2e8d30e.loader.js"></script>
+<script>
+  var msg = document.getElementById("msg"), bar = document.getElementById("bar");
+  createUnityInstance(document.getElementById("game"), {
+    dataUrl: "Build/d0e459de6b6bb35096fbca896da7f104.data.unityweb", frameworkUrl: "Build/6ba8dbc0c8d42640e535d9439d3b6f64.framework.js.unityweb", codeUrl: "Build/ebee91d3735fe18c11f03cae87a3b361.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets", companyName: "Classroom", productName: "Redraw the Middle East", productVersion: "1.0",
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+  }, function (p) { bar.style.width = Math.max(3, p * 100) + "%"; }).then(function (u) { window.game = u; document.getElementById("load").remove(); }).catch(function (e) { msg.textContent = "The game could not start. Reload the page, or try another browser. (" + e + ")"; });
+</script>
+</body>
+</html>
